@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wearmon"
+version = "0.1.0"
+description = "Software-only simulated smart wearable sensor monitoring pipeline (not a medical device)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn[standard]==0.57.0",
+    "websockets==17.4",
+    "pydantic==2.14.4",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "scikit-learn==1.10.0",
+    "typer==0.29.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis==6.176.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+    "httpx==0.29.0",
+]
+
+[project.scripts]
+wearmon = "wearmon.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["B008", "E501"]
+
+[tool.coverage.run]
+source = ["wearmon"]
+branch = false
