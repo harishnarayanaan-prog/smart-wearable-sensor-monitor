@@ -46,3 +46,22 @@ Locked TEST manifest SHA-256:
   - Specificity (Wilson 95% CI) and false alarms per simulated hour over **24.0 simulated hours** of normal activity + hard negatives (`sit_to_stand`, `stairs`, `jumping`, `cycling`, `arm_wave`, `device_drop`) with **exact Poisson 95% CI**.
   - Step-count error distribution (`median`, `p90`, `max`, and per-cadence-bucket `slow/medium/fast`).
   - Alert latency distribution (`median`, `p95`, `max`).
+
+---
+
+## Evaluation Protocol v3 (Multi-Stage Fall Detector & 9 Activity Classes)
+
+> **Label**: All numbers produced under Protocol v3 are **simulated; synthetic; not validated on real wearers**.
+
+- **DEV Split**: Earlier subjects `0..7` and former TEST v2 subjects `100..119` (`28` subjects total) are now DEV. Used to train the 9-class `ActivityClassifier` (subject-held-out, train-only `StandardScaler`) and select `FallV3Params` from the pre-registered grid.
+- **Pre-Registered v3 Fall Grid (tuned on DEV only)**:
+  - `soft_accel_thresh` ∈ `{11.0, 12.5, 14.0}` m/s²
+  - `posture_angle_deg` ∈ `{45.0, 55.0}` deg
+  - `confirm_duration_s` ∈ `{2.0, 2.5}` s
+  - `impact_accel_thresh = 19.5` m/s², `impact_gyro_thresh = 105.0` deg/s, `post_accel_std_max = 1.2` m/s², `post_gyro_mean_max = 15.0` deg/s.
+- **Locked TEST v3 Split (evaluated ONCE after freezing)**:
+  - **Subjects**: `30` NEW disjoint subjects `120..149` (seeds `3000+`).
+  - **Fall runs**: `150` fall runs (`30` per fall type across `fall_forward`, `fall_backward`, `fall_sideways`, `fall_slow_collapse`, `fall_soft_bed`).
+  - **Normal & Confounder runs**: `48.0` simulated hours (`288` runs × `600 s`, or `576` runs × `300 s` — specifically `576` runs × `300 s` = `48.0` hours) covering `sitting`, `standing`, `lying` (deliberate slow lie-down), `walking`, `running`, `sleeping` (with sleep transitions), `stairs`, `cycling`, `jumping`, `sit_to_stand`, `arm_wave`, `device_drop`.
+  - **Activity classes (9)**: `sitting`, `standing`, `lying`, `walking`, `running`, `sleeping`, `stairs`, `cycling`, `jumping` (subject-held-out evaluation).
+- **Comparisons**: Evaluate `v1/v2` impact-only detector (`FallParams`) alongside `v3` multi-stage detector (`FallV3Params`) on the exact same locked TEST v3 data. Report per-fall-type sensitivity (Wilson 95%), specificity (Wilson 95%), false alarms/hour (exact Poisson 95% CI; note that `0` alarms over `48 h` only bounds the rate below `~0.0625/h`), detection delay distribution, activity macro-F1 (subject-level bootstrap 95% CI), per-class F1, and confusion matrix.

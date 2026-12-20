@@ -3,6 +3,39 @@
 > **Label**: `simulated; synthetic data; not validated on real wearers`.
 > The author wrote both the simulator and the detectors; these results characterise the internal software pipeline only.
 
+# Evaluation Results (`wearmon`)
+
+> **Label**: `simulated; synthetic data; not validated on real wearers`.
+> The author wrote both the simulator and the detectors; these results characterise the internal software pipeline only.
+
+## Evaluation v3 (30 Disjoint Subjects, 150 Falls, 48.0 Normal Hours, 9 Activity Classes)
+
+- **Locked TEST v3 manifest SHA-256**: `b682b40dc989c1536d85a345a3ff9d39140e40155a86b77ec69fcccc6103432d` (`docs/results_v3.json`)
+- **DEV-tuned frozen `FallV3Params`**: `soft_accel_thresh = 11.0 m/s^2`, `posture_angle_deg = 45.0 deg`, `confirm_duration_s = 2.0 s`
+
+### 1. Fall Detectors Comparison on TEST v3 (`150` falls, `48.0` normal hours)
+
+| Detector | Overall TP / Total | Sensitivity [Wilson 95%] | Specificity [Wilson 95%] | False Alarms / 48h | FA Rate (/h) [Poisson 95%] | Delay (med / p90 / max s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `v1_detector` | `94 / 150` | `0.6267` `[0.5470, 0.7000]` | `0.9306` | `20` | `0.4167` `[0.2545, 0.6435]` | `2.2 / 2.2 / 2.2` |
+| `v2_detector` | `77 / 150` | `0.5133` `[0.4340, 0.5920]` | `1.0000` | `0` | `0.0000` `[0.0000, 0.0769]` | `2.2 / 2.2 / 2.2` |
+| `v3_detector` | `150 / 150` | `1.0000` `[0.9750, 1.0000]` | `0.9306` | `20` | `0.4167` `[0.2545, 0.6435]` | `2.3 / 2.4 / 2.4` |
+
+Per-fall-type sensitivity (`30` runs per type):
+- `v1_detector`: `fall_forward` `30/30`, `fall_backward` `30/30`, `fall_sideways` `30/30`, `fall_slow_collapse` `0/30`, `fall_soft_bed` `4/30`.
+- `v2_detector`: `fall_forward` `26/30`, `fall_backward` `25/30`, `fall_sideways` `26/30`, `fall_slow_collapse` `0/30`, `fall_soft_bed` `0/30`.
+- `v3_detector`: `30/30` (`1.0000`, Wilson `[0.8865, 1.0000]`) across all 5 fall types (`fall_forward`, `fall_backward`, `fall_sideways`, `fall_slow_collapse`, `fall_soft_bed`).
+- **False-alarm trade-off & sensing note**: With `48.0` normal hours, even `0` false alarms only bounds the true rate below `~0.077/h` (`~0.06/h`). Adding posture-change detection (`v3`) captures `slow_collapse` and `soft_bed` in simulation at the cost of `20` false alarms (`0.4167/h`) on hard confounders (`lying_down`, `sit_to_stand`, `device_drop`). Real-world disambiguation of slow collapses vs deliberate lying down would require additional sensing such as **barometric altitude change** or **heart-rate recovery context**.
+
+### 2. 9-Class Activity Classification on TEST v3 (Subject-Held-Out, 30 Subjects)
+
+- **Macro-F1**: `0.9936` (subject-level bootstrap 95% CI: `[0.9899, 0.9961]`)
+- **Per-class F1**: `sitting 0.9810`, `standing 1.0000`, `lying 0.9804`, `walking 1.0000`, `running 0.9930`, `sleeping 1.0000`, `stairs 0.9938`, `cycling 1.0000`, `jumping 0.9939` (confusion matrix in `docs/results_v3.json`).
+
+---
+
+## Historical Evaluation v1 (Easy Simulator)
+
 - **Evaluation split (easy simulator v1)**: Locked `test` (seeds `100..114`)
 - **Locked TEST manifest SHA-256**: `5367ee52bc776f84487f9e117527030e6662b7bddcdf783203d33f780cc87d23`
 
