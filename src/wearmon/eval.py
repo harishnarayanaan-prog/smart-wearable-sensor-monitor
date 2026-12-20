@@ -14,7 +14,15 @@ from scipy.stats import chi2
 from sklearn.metrics import confusion_matrix, f1_score
 
 from wearmon.alerts import DEFAULT_HR_HIGH_RULE, AlertEngine, Severity
-from wearmon.dsp import ActivityClassifier, detect_falls, detect_steps, windows_from_run
+from wearmon.dsp import (
+    ActivityClassifier,
+    FallParams,
+    FallV3Params,
+    detect_falls,
+    detect_falls_v3,
+    detect_steps,
+    windows_from_run,
+)
 from wearmon.link import LinkConfig, SimulatedLink
 from wearmon.protocol import TelemetryPacket, decode_packet, encode_packet
 from wearmon.sim import ACTIVITY_CLASSES, SimulationRun, run_to_packets, simulate_scenario
@@ -23,6 +31,12 @@ from wearmon.sim_v2 import (
     HARD_NEGATIVES_V2,
     make_subject_profile,
     simulate_v2_run,
+)
+from wearmon.sim_v3 import (
+    ACTIVITY_CLASSES_V3,
+    CONFOUNDERS_V3,
+    FALL_TYPES_V3,
+    simulate_v3_run,
 )
 
 EVAL_LABEL = "simulated; synthetic data; not validated on real wearers"
@@ -490,4 +504,277 @@ def run_evaluation_v2(cfg: EvalSeedsV2 | None = None) -> dict[str, Any]:
             "max": round(float(np.max(lat_arr)), 1),
         },
         "protocol_robustness": evaluate_protocol_robustness(seed=c.test_seeds[0]),
+    }
+
+
+@dataclass(frozen=True)
+class EvalV3Config:
+    """Pre-registered v3 evaluation manifest."""
+
+    dev_subjects: tuple[int, ...] = tuple(range(0, 8)) + tuple(range(100, 120))
+    test_subjects: tuple[int, ...] = tuple(range(120, 150))
+    fall_runs_per_type: int = 30
+    normal_runs_count: int = 288
+    normal_run_duration_s: float = 600.0
+    fall_seed_base: int = 3000
+    normal_seed_base: int = 4000
+    activity_seed_base: int = 5000
+
+
+def compute_v3_manifest_sha256(cfg: EvalV3Config | None = None) -> str:
+    """Return deterministic SHA-256 hash of the locked v3 evaluation manifest."""
+    c = cfg or EvalV3Config()
+    payload = {
+        "dev_subjects": list(c.dev_subjects),
+        "test_subjects": list(c.test_subjects),
+        "fall_types": list(FALL_TYPES_V3),
+        "confounders": list(CONFOUNDERS_V3),
+        "activity_classes": list(ACTIVITY_CLASSES_V3),
+        "fall_runs_per_type": c.fall_runs_per_type,
+        "normal_runs_count": c.normal_runs_count,
+        "normal_run_duration_s": c.normal_run_duration_s,
+        "fall_seed_base": c.fall_seed_base,
+        "normal_seed_base": c.normal_seed_base,
+        "activity_seed_base": c.activity_seed_base,
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def tune_fall_v3_on_dev(dev_subjects: tuple[int, ...]) -> tuple[FallV3Params, list[dict[str, Any]]]:
+    """Select FallV3Params on DEV subjects from the pre-registered grid."""
+    dev_falls: list[SimulationRun] = []
+    dev_normals: list[SimulationRun] = []
+    for idx, sid in enumerate(dev_subjects[:10]):
+        prof = make_subject_profile(sid)
+        for f_idx, ft in enumerate(FALL_TYPES_V3):
+            dev_falls.append(
+                simulate_v3_run(ft, prof, duration_s=24.0, seed=1000 + idx * 10 + f_idx)
+            )
+        for c_idx, hn in enumerate(("sit_to_stand", "lying_down", "sleep_transition", "device_drop")):
+            dev_normals.append(
+                simulate_v3_run(hn, prof, duration_s=24.0, seed=2000 + idx * 10 + c_idx)
+            )
+
+    best_params = FallV3Params()
+    best_score = -1e9
+    grid_records: list[dict[str, Any]] = []
+    for soft_a in (11.0, 12.5, 14.0):
+        for ang in (45.0, 55.0):
+            for conf_s in (2.0, 2.5):
+                cand = FallV3Params(
+                    soft_accel_thresh=soft_a,
+                    posture_angle_deg=ang,
+                    confirm_duration_s=conf_s,
+                )
+                tp = sum(
+                    1
+                    for r in dev_falls
+                    if detect_falls_v3(r.accel, r.gyro, fs=r.sample_rate_hz, params=cand)
+                )
+                fp = sum(
+                    1
+                    for r in dev_normals
+                    if detect_falls_v3(r.accel, r.gyro, fs=r.sample_rate_hz, params=cand)
+                )
+                sens = tp / len(dev_falls)
+                spec = 1.0 - (fp / len(dev_normals))
+                score = sens + 1.5 * spec
+                grid_records.append(
+                    {
+                        "soft_accel_thresh": soft_a,
+                        "posture_angle_deg": ang,
+                        "confirm_duration_s": conf_s,
+                        "dev_sens": round(sens, 4),
+                        "dev_spec": round(spec, 4),
+                        "score": round(score, 4),
+                    }
+                )
+                if score > best_score:
+                    best_score = score
+                    best_params = cand
+    return best_params, grid_records
+
+
+def _eval_detector_on_runs(
+    fall_runs_by_type: dict[str, list[SimulationRun]],
+    normal_runs: list[SimulationRun],
+    detector_fn: Callable[[SimulationRun], list[tuple[float, float]]],
+    normal_hours: float,
+) -> dict[str, Any]:
+    per_fall_type: dict[str, dict[str, Any]] = {}
+    tp_all = 0
+    fn_all = 0
+    delays_s: list[float] = []
+
+    for ft, runs in fall_runs_by_type.items():
+        tp_t = 0
+        for run in runs:
+            det = detector_fn(run)
+            true_t = run.fall_times_s[0]
+            matched = [d for d in det if abs(d[0] - true_t) <= 3.0]
+            if matched:
+                tp_t += 1
+                delays_s.append(max(0.0, matched[0][1] - true_t))
+        fn_t = len(runs) - tp_t
+        tp_all += tp_t
+        fn_all += fn_t
+        s_val, s_lo, s_hi = wilson_ci(tp_t, len(runs))
+        per_fall_type[ft] = {
+            "tp": tp_t,
+            "total": len(runs),
+            "sensitivity": round(s_val, 4),
+            "wilson_ci95": [round(s_lo, 4), round(s_hi, 4)],
+        }
+
+    sens_all, sens_lo, sens_hi = wilson_ci(tp_all, tp_all + fn_all)
+    tn = 0
+    fp = 0
+    false_alarms = 0
+    for run in normal_runs:
+        det = detector_fn(run)
+        if det:
+            fp += 1
+            false_alarms += len(det)
+        else:
+            tn += 1
+    spec, spec_lo, spec_hi = wilson_ci(tn, tn + fp)
+    fa_rate, fa_lo, fa_hi = poisson_rate_ci(false_alarms, normal_hours)
+    delay_arr = delays_s or [0.0]
+    return {
+        "overall_tp": tp_all,
+        "overall_total": tp_all + fn_all,
+        "overall_sensitivity": round(sens_all, 4),
+        "overall_sensitivity_wilson_ci95": [round(sens_lo, 4), round(sens_hi, 4)],
+        "per_fall_type": per_fall_type,
+        "specificity": round(spec, 4),
+        "specificity_wilson_ci95": [round(spec_lo, 4), round(spec_hi, 4)],
+        "false_alarms": false_alarms,
+        "normal_hours_evaluated": round(normal_hours, 2),
+        "false_alarms_per_hour": round(fa_rate, 4),
+        "false_alarms_poisson_ci95": [round(fa_lo, 4), round(fa_hi, 4)],
+        "detection_delay_s": {
+            "median": round(float(np.median(delay_arr)), 3),
+            "p90": round(float(np.percentile(delay_arr, 90)), 3),
+            "max": round(float(np.max(delay_arr)), 3),
+        },
+    }
+
+
+def run_evaluation_v3(cfg: EvalV3Config | None = None) -> dict[str, Any]:
+    """Run Protocol v3: DEV tuning/training -> freeze -> TEST v3 ONCE."""
+    c = cfg or EvalV3Config()
+    manifest_sha = compute_v3_manifest_sha256(c)
+
+    # 1. DEV: train 9-class ActivityClassifier on DEV subjects (run-level, train-only scaler)
+    train_runs: list[SimulationRun] = []
+    for idx, sid in enumerate(c.dev_subjects):
+        prof = make_subject_profile(sid)
+        for c_idx, cls in enumerate(ACTIVITY_CLASSES_V3):
+            train_runs.append(
+                simulate_v3_run(cls, prof, duration_s=20.0, seed=100 + idx * 20 + c_idx)
+            )
+    clf = ActivityClassifier().fit(train_runs)
+
+    # 2. DEV: tune FallV3Params
+    frozen_v3_params, dev_grid = tune_fall_v3_on_dev(c.dev_subjects)
+
+    # 3. TEST v3 (frozen): 9-class activity classification across 30 disjoint subjects
+    y_true_all: list[str] = []
+    y_pred_all: list[str] = []
+    subj_f1s: list[float] = []
+    for s_idx, sid in enumerate(c.test_subjects):
+        prof = make_subject_profile(sid)
+        s_true: list[str] = []
+        s_pred: list[str] = []
+        for c_idx, cls in enumerate(ACTIVITY_CLASSES_V3):
+            run = simulate_v3_run(
+                cls, prof, duration_s=20.0, seed=c.activity_seed_base + s_idx * 20 + c_idx
+            )
+            fx, fy = windows_from_run(run, window_s=2.0, step_s=1.0)
+            if len(fx) > 0:
+                preds = clf.predict_windows(fx)
+                s_true.extend(fy)
+                s_pred.extend(preds)
+        y_true_all.extend(s_true)
+        y_pred_all.extend(s_pred)
+        subj_f1s.append(float(f1_score(s_true, s_pred, average="macro", zero_division=0)))
+
+    macro_f1 = float(f1_score(y_true_all, y_pred_all, average="macro", zero_division=0))
+    per_class_vals = f1_score(
+        y_true_all, y_pred_all, labels=list(ACTIVITY_CLASSES_V3), average=None, zero_division=0
+    )
+    per_class_f1 = {
+        cls: round(float(val), 4)
+        for cls, val in zip(ACTIVITY_CLASSES_V3, per_class_vals, strict=True)
+    }
+    _, f1_lo, f1_hi = bootstrap_ci(subj_f1s, seed=42)
+    cm = confusion_matrix(y_true_all, y_pred_all, labels=list(ACTIVITY_CLASSES_V3)).tolist()
+
+    # 4. TEST v3 (frozen): 150 fall runs + 48.0 normal hours across 30 disjoint subjects
+    fall_runs_by_type: dict[str, list[SimulationRun]] = {ft: [] for ft in FALL_TYPES_V3}
+    seed_cursor = c.fall_seed_base
+    for ft in FALL_TYPES_V3:
+        for i in range(c.fall_runs_per_type):
+            sid = c.test_subjects[i % len(c.test_subjects)]
+            fall_runs_by_type[ft].append(
+                simulate_v3_run(ft, make_subject_profile(sid), duration_s=24.0, seed=seed_cursor)
+            )
+            seed_cursor += 1
+
+    normal_runs: list[SimulationRun] = []
+    for i in range(c.normal_runs_count):
+        sid = c.test_subjects[i % len(c.test_subjects)]
+        scen = CONFOUNDERS_V3[i % len(CONFOUNDERS_V3)]
+        normal_runs.append(
+            simulate_v3_run(
+                scen,
+                make_subject_profile(sid),
+                duration_s=c.normal_run_duration_s,
+                seed=c.normal_seed_base + i,
+            )
+        )
+    normal_hours = c.normal_runs_count * c.normal_run_duration_s / 3600.0
+
+    v1_params = FallParams(impact_accel_thresh=18.0, impact_gyro_thresh=90.0)
+    v2_params = FallParams()
+
+    detectors = {
+        "v1_detector": _eval_detector_on_runs(
+            fall_runs_by_type,
+            normal_runs,
+            lambda r: [(t, t + v1_params.post_delay_s + v1_params.post_window_s) for t in detect_falls(r.accel, r.gyro, fs=r.sample_rate_hz, params=v1_params)],
+            normal_hours,
+        ),
+        "v2_detector": _eval_detector_on_runs(
+            fall_runs_by_type,
+            normal_runs,
+            lambda r: [(t, t + v2_params.post_delay_s + v2_params.post_window_s) for t in detect_falls(r.accel, r.gyro, fs=r.sample_rate_hz, params=v2_params)],
+            normal_hours,
+        ),
+        "v3_detector": _eval_detector_on_runs(
+            fall_runs_by_type,
+            normal_runs,
+            lambda r: detect_falls_v3(r.accel, r.gyro, fs=r.sample_rate_hz, params=frozen_v3_params),
+            normal_hours,
+        ),
+    }
+
+    return {
+        "label": EVAL_LABEL,
+        "manifest_sha256": manifest_sha,
+        "n_test_subjects": len(c.test_subjects),
+        "frozen_v3_params": {
+            "soft_accel_thresh": frozen_v3_params.soft_accel_thresh,
+            "posture_angle_deg": frozen_v3_params.posture_angle_deg,
+            "confirm_duration_s": frozen_v3_params.confirm_duration_s,
+        },
+        "dev_grid": dev_grid,
+        "activity_classification_v3": {
+            "macro_f1": round(macro_f1, 4),
+            "subject_bootstrap_ci95": [round(f1_lo, 4), round(f1_hi, 4)],
+            "classes": list(ACTIVITY_CLASSES_V3),
+            "per_class_f1": per_class_f1,
+            "confusion_matrix": cm,
+        },
+        "fall_detectors_comparison": detectors,
     }

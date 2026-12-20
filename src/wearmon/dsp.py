@@ -221,6 +221,88 @@ def detect_falls(
     return falls_s
 
 
+@dataclass
+class FallV3Params:
+    """Parameters for the multi-stage v3 fall detector (impact OR posture-change + confirmation)."""
+
+    impact_accel_thresh: float = 19.5
+    impact_gyro_thresh: float = 105.0
+    soft_accel_thresh: float = 12.5
+    posture_angle_deg: float = 55.0
+    pre_window_s: float = 1.5
+    post_delay_s: float = 0.4
+    confirm_duration_s: float = 2.5
+    post_accel_std_max: float = 1.2
+    post_gyro_mean_max: float = 15.0
+    refractory_s: float = 4.0
+
+
+def orientation_angle_deg(v1: np.ndarray, v2: np.ndarray) -> float:
+    """Return angle in degrees [0, 180] between two 3D vectors."""
+    n1 = float(np.linalg.norm(v1))
+    n2 = float(np.linalg.norm(v2))
+    if n1 < 1e-6 or n2 < 1e-6:
+        return 0.0
+    cos_t = float(np.clip(np.dot(v1, v2) / (n1 * n2), -1.0, 1.0))
+    return float(np.degrees(np.arccos(cos_t)))
+
+
+def detect_falls_v3(
+    accel: np.ndarray,
+    gyro: np.ndarray,
+    fs: float = 50.0,
+    params: FallV3Params | None = None,
+) -> list[tuple[float, float]]:
+    """Multi-stage fall detector returning (trigger_time_s, confirmed_time_s) pairs.
+
+    Stage 1: impact trigger OR posture-change trigger (soft_accel + gravity angle shift).
+    Stage 2: sustained stillness + lying posture confirmation for confirm_duration_s.
+    """
+    cfg = params or FallV3Params()
+    n = len(accel)
+    pre_n = max(1, int(round(cfg.pre_window_s * fs)))
+    delay_n = int(round(cfg.post_delay_s * fs))
+    confirm_n = max(1, int(round(cfg.confirm_duration_s * fs)))
+    refractory_n = max(1, int(round(cfg.refractory_s * fs)))
+    if n < pre_n + delay_n + confirm_n:
+        return []
+
+    acc_mag = np.linalg.norm(accel, axis=1)
+    gyro_mag = np.linalg.norm(gyro, axis=1)
+
+    events: list[tuple[float, float]] = []
+    i = pre_n
+    while i < n - delay_n - confirm_n:
+        impact_hit = (
+            acc_mag[i] >= cfg.impact_accel_thresh
+            and gyro_mag[i] >= cfg.impact_gyro_thresh
+        )
+        posture_check = (i % 5 == 0) and (acc_mag[i] >= cfg.soft_accel_thresh)
+        if impact_hit or posture_check:
+            pre_vec = np.mean(accel[i - pre_n : i], axis=0)
+            post_slice = slice(i + delay_n, i + delay_n + confirm_n)
+            post_acc = acc_mag[post_slice]
+            post_gyro = gyro_mag[post_slice]
+            post_vec = np.mean(accel[post_slice], axis=0)
+            angle = orientation_angle_deg(pre_vec, post_vec)
+            stage1_ok = impact_hit or (angle >= cfg.posture_angle_deg)
+            stage2_ok = (
+                not np.any(np.isnan(post_acc))
+                and float(np.mean(post_acc)) > 5.0
+                and float(np.std(post_acc)) <= cfg.post_accel_std_max
+                and float(np.mean(post_gyro)) <= cfg.post_gyro_mean_max
+                and (impact_hit or angle >= 45.0)
+            )
+            if stage1_ok and stage2_ok:
+                trigger_s = i / fs
+                confirm_s = (i + delay_n + confirm_n) / fs
+                events.append((trigger_s, confirm_s))
+                i += refractory_n
+                continue
+        i += 1
+    return events
+
+
 def detect_hr_anomalies(
     heart_rate: np.ndarray,
     fs: float = 50.0,
