@@ -104,3 +104,50 @@ Per-fall-type sensitivity (`30` runs per type):
 
 ### Alert Latency Distribution (v2)
 - Median `0.0 ms`, p95 `0.0 ms`, max `0.0 ms` (event timestamp == detection timestamp at impact index).
+
+---
+
+## Protocol v4: False-Alarm Budget (<= 0.1/hr) Operating Point & Locked TEST v4
+
+> **Label**: `simulated; synthetic data; not validated on real wearers`.
+> **Pre-Registered Locked TEST v4 Manifest SHA-256**: `f81dd27e2c3c1625b5ab7c89d84e81ba176df2e9ace52fa4de19ec4b68e1b5fe`
+> **Dataset**: 35 disjoint subjects (`500..534`), 150 fall runs (30 per type × 5 types), 200.0 simulated normal hours (1,200 × 600s runs across all confounders).
+
+### 1. Diagnosis of v3 False Alarms on DEV (Former TEST v3, 48.0 Hours)
+- **Total false alarms**: `20` (`0.4167/hr`)
+- **By confounder**: `arm_wave`: `20` (all other confounders: `0`)
+- **By stage**: `posture`: `20`, `impact`: `0` (`arm_wave:posture: 20`)
+- Raising `soft_accel_thresh` alone shifts `arm_wave` triggers to the `impact` stage (`19.5 m/s^2`, `105 deg/s`) unless both stages are tightened together.
+
+### 2. DEV Threshold Sweep (Pre-Registered Budget: <= 0.1 FA/hr)
+
+| `impact` (acc, gyro) | `soft_accel` | `posture_deg` | `confirm_s` | DEV Sens | DEV FA | DEV FA/hr | Meets Budget |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| `(19.5, 105.0)` | `11.0` | `45.0` | `2.0` | `1.0000` | `20` | `0.4167` | No |
+| `(19.5, 105.0)` | `14.0` | `55.0` | `2.0` | `0.9000` | `20` | `0.4167` | No |
+| `(19.5, 105.0)` | `17.0` | `60.0` | `3.0` | `0.6867` | `20` | `0.4167` | No |
+| `(22.0, 115.0)` | `17.0` | `60.0` | `3.0` | `0.6867` | `20` | `0.4167` | No |
+| **`(22.0, 115.0)`** | **`20.0`** | **`65.0`** | **`3.0`** | **`0.6000`** | **`0`** | **`0.0000`** | **Yes (Chosen)** |
+| `(24.0, 120.0)` | `17.0` | `60.0` | `3.0` | `0.6867` | `20` | `0.4167` | No |
+| `(24.0, 120.0)` | `20.0` | `65.0` | `3.0` | `0.6000` | `0` | `0.0000` | Yes |
+| `(24.0, 120.0)` | `22.0` | `70.0` | `3.0` | `0.5467` | `0` | `0.0000` | Yes |
+| `(26.0, 140.0)` | `25.0` | `75.0` | `3.0` | `0.4867` | `0` | `0.0000` | Yes |
+| `(28.0, 150.0)` | `999.0` | `75.0` | `3.0` | `0.4067` | `0` | `0.0000` | Yes |
+
+### 3. Locked TEST v4 Comparison (Evaluated Once)
+
+| Detector | Overall Sens (95% Wilson CI) | FA (200h) | FA/hr (Exact 95% Poisson CI) | Delay (med / p90 / max) |
+|---|---|---:|---|---|
+| `v1_detector` | `0.6200` `[0.5402, 0.6938]` | `85` | `0.4250` `[0.3395, 0.5255]` (upper `0.5255`) | `2.2 / 2.2 / 2.2 s` |
+| `v2_detector` | `0.4733` `[0.3951, 0.5529]` | `0` | `0.0000` `[0.0000, 0.0184]` (upper `0.0184`) | `2.2 / 2.2 / 2.2 s` |
+| `v3_detector` | `0.9933` `[0.9632, 0.9988]` | `85` | `0.4250` `[0.3395, 0.5255]` (upper `0.5255`) | `2.3 / 2.4 / 2.4 s` |
+| **`v3_budgeted`** | **`0.5800` `[0.5000, 0.6560]`** | **`0`** | **`0.0000` `[0.0000, 0.0184]` (upper `0.0184`)** | **`3.4 / 3.4 / 3.4 s`** |
+
+#### `v3_budgeted` Per-Fall-Type Sensitivity on TEST v4 (95% Wilson CI)
+- `fall_forward`: `28 / 30 = 0.9333` (`[0.7868, 0.9815]`)
+- `fall_backward`: `28 / 30 = 0.9333` (`[0.7868, 0.9815]`)
+- `fall_sideways`: `29 / 30 = 0.9667` (`[0.8333, 0.9941]`)
+- `fall_slow_collapse`: `1 / 30 = 0.0333` (`[0.0059, 0.1667]`)
+- `fall_soft_bed`: `1 / 30 = 0.0333` (`[0.0059, 0.1667]`)
+
+> **Honest Limitation & Extra Sensor Requirement:** At the `<= 0.1` FA/hr operating point, `fall_slow_collapse` and `fall_soft_bed` sensitivity collapses from `1.0000` to `0.0333` because low-impact wrist posture transitions overlap kinematically with `arm_wave`. Recovering slow collapses and soft-bed falls without raising wrist-motion false alarms requires an additional **barometric pressure sensor** (altitude drop) and/or a **chest/waist-mounted IMU** (true trunk orientation).
