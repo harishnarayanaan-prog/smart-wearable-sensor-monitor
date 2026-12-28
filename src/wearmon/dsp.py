@@ -201,23 +201,30 @@ def detect_falls(
     win_n = int(round(cfg.post_window_s * fs))
     refractory_n = int(round(cfg.refractory_s * fs))
 
+    limit = n - delay_n - win_n
+    if limit <= 0:
+        return []
+    candidates = np.flatnonzero(
+        (acc_mag[:limit] >= cfg.impact_accel_thresh)
+        & (gyro_mag[:limit] >= cfg.impact_gyro_thresh)
+    )
     falls_s: list[float] = []
-    i = 0
-    while i < n - delay_n - win_n:
-        if acc_mag[i] >= cfg.impact_accel_thresh and gyro_mag[i] >= cfg.impact_gyro_thresh:
-            post_slice = slice(i + delay_n, i + delay_n + win_n)
-            post_acc = acc_mag[post_slice]
-            post_gyro = gyro_mag[post_slice]
-            if (
-                not np.any(np.isnan(post_acc))
-                and np.mean(post_acc) > 5.0  # not sensor dropout
-                and np.std(post_acc) <= cfg.post_accel_std_max
-                and np.mean(post_gyro) <= cfg.post_gyro_mean_max
-            ):
-                falls_s.append(i / fs)
-                i += refractory_n
-                continue
-        i += 1
+    next_i = 0
+    for idx in candidates:
+        i = int(idx)
+        if i < next_i:
+            continue
+        post_slice = slice(i + delay_n, i + delay_n + win_n)
+        post_acc = acc_mag[post_slice]
+        post_gyro = gyro_mag[post_slice]
+        if (
+            not np.any(np.isnan(post_acc))
+            and np.mean(post_acc) > 5.0  # not sensor dropout
+            and np.std(post_acc) <= cfg.post_accel_std_max
+            and np.mean(post_gyro) <= cfg.post_gyro_mean_max
+        ):
+            falls_s.append(i / fs)
+            next_i = i + refractory_n
     return falls_s
 
 
@@ -270,36 +277,44 @@ def detect_falls_v3(
     acc_mag = np.linalg.norm(accel, axis=1)
     gyro_mag = np.linalg.norm(gyro, axis=1)
 
+    limit = n - delay_n - confirm_n
+    if limit <= pre_n:
+        return []
+    impact_mask = (acc_mag[pre_n:limit] >= cfg.impact_accel_thresh) & (
+        gyro_mag[pre_n:limit] >= cfg.impact_gyro_thresh
+    )
+    idx_slice = np.arange(pre_n, limit)
+    posture_mask = ((idx_slice % 5) == 0) & (acc_mag[pre_n:limit] >= cfg.soft_accel_thresh)
+    candidates = np.flatnonzero(impact_mask | posture_mask) + pre_n
+
     events: list[tuple[float, float]] = []
-    i = pre_n
-    while i < n - delay_n - confirm_n:
-        impact_hit = (
-            acc_mag[i] >= cfg.impact_accel_thresh
-            and gyro_mag[i] >= cfg.impact_gyro_thresh
+    next_i = pre_n
+    for idx in candidates:
+        i = int(idx)
+        if i < next_i:
+            continue
+        impact_hit = bool(
+            acc_mag[i] >= cfg.impact_accel_thresh and gyro_mag[i] >= cfg.impact_gyro_thresh
         )
-        posture_check = (i % 5 == 0) and (acc_mag[i] >= cfg.soft_accel_thresh)
-        if impact_hit or posture_check:
-            pre_vec = np.mean(accel[i - pre_n : i], axis=0)
-            post_slice = slice(i + delay_n, i + delay_n + confirm_n)
-            post_acc = acc_mag[post_slice]
-            post_gyro = gyro_mag[post_slice]
-            post_vec = np.mean(accel[post_slice], axis=0)
-            angle = orientation_angle_deg(pre_vec, post_vec)
-            stage1_ok = impact_hit or (angle >= cfg.posture_angle_deg)
-            stage2_ok = (
-                not np.any(np.isnan(post_acc))
-                and float(np.mean(post_acc)) > 5.0
-                and float(np.std(post_acc)) <= cfg.post_accel_std_max
-                and float(np.mean(post_gyro)) <= cfg.post_gyro_mean_max
-                and (impact_hit or angle >= 45.0)
-            )
-            if stage1_ok and stage2_ok:
-                trigger_s = i / fs
-                confirm_s = (i + delay_n + confirm_n) / fs
-                events.append((trigger_s, confirm_s))
-                i += refractory_n
-                continue
-        i += 1
+        pre_vec = np.mean(accel[i - pre_n : i], axis=0)
+        post_slice = slice(i + delay_n, i + delay_n + confirm_n)
+        post_acc = acc_mag[post_slice]
+        post_gyro = gyro_mag[post_slice]
+        post_vec = np.mean(accel[post_slice], axis=0)
+        angle = orientation_angle_deg(pre_vec, post_vec)
+        stage1_ok = impact_hit or (angle >= cfg.posture_angle_deg)
+        stage2_ok = (
+            not np.any(np.isnan(post_acc))
+            and float(np.mean(post_acc)) > 5.0
+            and float(np.std(post_acc)) <= cfg.post_accel_std_max
+            and float(np.mean(post_gyro)) <= cfg.post_gyro_mean_max
+            and (impact_hit or angle >= 45.0)
+        )
+        if stage1_ok and stage2_ok:
+            trigger_s = i / fs
+            confirm_s = (i + delay_n + confirm_n) / fs
+            events.append((trigger_s, confirm_s))
+            next_i = i + refractory_n
     return events
 
 
