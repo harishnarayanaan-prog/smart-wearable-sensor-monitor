@@ -10,6 +10,7 @@ from wearmon.eval_v4 import (
     EvalV4Config,
     compute_v4_manifest_sha256,
     diagnose_false_alarms,
+    run_evaluation_v4,
     select_operating_point,
     sweep_operating_points_on_dev,
 )
@@ -91,3 +92,31 @@ def test_diagnose_and_sweep_on_small_dev() -> None:
     assert isinstance(params, FallV3Params)
     assert len(rows) == 10
     assert chosen["false_alarms_per_hour"] <= 0.5
+
+
+def test_build_dev_v4_and_run_eval_v4_smoke(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "wearmon.eval_v4.EvalV3Config",
+        lambda: EvalV3Config(
+            test_subjects=(300, 301),
+            fall_runs_per_type=1,
+            normal_runs_count=4,
+            normal_run_duration_s=24.0,
+        ),
+    )
+
+    small_cfg = EvalV4Config(
+        test_subjects=tuple(range(500, 505)),
+        fall_runs_per_type=1,
+        normal_runs_count=6,
+        normal_run_duration_s=24.0,
+    )
+    res = run_evaluation_v4(small_cfg)
+    assert res["manifest_sha256"] == compute_v4_manifest_sha256(small_cfg)
+    assert "test_v4_comparison" in res
+    assert set(res["test_v4_comparison"].keys()) == {
+        "v1_detector",
+        "v2_detector",
+        "v3_detector",
+        "v3_budgeted",
+    }
