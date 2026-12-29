@@ -1,14 +1,44 @@
 # Evaluation Results (`wearmon`)
 
-> **Label**: `simulated; synthetic data; not validated on real wearers`.
+> **Label**: `simulated; synthetic data; not validated on real wearers` (**NOT A MEDICAL DEVICE**).
 > The author wrote both the simulator and the detectors; these results characterise the internal software pipeline only.
 
-# Evaluation Results (`wearmon`)
+## Evaluation v5 (Barometer + Chest IMU Fusion, 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
 
-> **Label**: `simulated; synthetic data; not validated on real wearers`.
-> The author wrote both the simulator and the detectors; these results characterise the internal software pipeline only.
+- **Locked TEST v5 manifest SHA-256**: `02b34b5bd1087e15538cea8926da8d39e46112b78cabdaf7ccdbcf9752bd180f` (recorded before evaluation; evaluated once).
+- **DEV-tuned `FallV4Params`** (chosen on DEV subjects `100..119` under `<= 0.1/hr` FA budget): `alt_drop_thresh_m = 0.45 m`, `posture_angle_deg = 55.0 deg`, `soft_accel_thresh = 10.5 m/s^2`, `confirm_duration_s = 2.0 s`, `post_inactivity_std = 0.55 m/s^2`.
+- **New confounders in TEST v5**: `deliberate_bed_lying`, `sitting_down`, `elevator_down`, plus `stairs` and all v3 confounders.
 
-## Evaluation v3 (30 Disjoint Subjects, 150 Falls, 48.0 Normal Hours, 9 Activity Classes)
+### 1. Detector Comparison on TEST v5 (`150` falls, `200.0` normal hours)
+
+| Detector | TP / Total | Overall Sensitivity [Wilson 95%] | FA / 200h | FA Rate (/h) [Poisson 95%] | Delay (med / p90 / max s) |
+|---|---:|---:|---:|---:|---:|
+| `v1_detector` | `68 / 150` | `0.4533` `[0.3758, 0.5332]` | `0` | `0.0000` `[0.0000, 0.0184]` | `0.0 / 0.0 / 0.0` |
+| `v2_detector` | `59 / 150` | `0.3933` `[0.3188, 0.4732]` | `0` | `0.0000` `[0.0000, 0.0184]` | `0.0 / 0.0 / 0.0` |
+| `v3_default` | `136 / 150` | `0.9067` `[0.8494, 0.9436]` | `70` (`arm_wave: 70`) | `0.3500` `[0.2728, 0.4422]` | `0.0 / 0.0 / 0.0` |
+| `v3_budgeted` | `68 / 150` | `0.4533` `[0.3758, 0.5332]` | `0` | `0.0000` `[0.0000, 0.0184]` | `0.0 / 0.0 / 0.0` |
+| `v4_full` | `149 / 150` | `0.9933` `[0.9632, 0.9988]` | `0` | `0.0000` `[0.0000, 0.0184]` | `0.0 / 0.0 / 0.0` |
+
+Per-fall-type sensitivity (`30` runs per type):
+- `v1_detector` & `v3_budgeted`: `fall_forward` `23/30` (`0.7667`), `fall_backward` `23/30` (`0.7667`), `fall_sideways` `22/30` (`0.7333`), `fall_slow_collapse` `0/30` (`0.0000`), `fall_soft_bed` `0/30` (`0.0000`).
+- `v2_detector`: `fall_forward` `20/30`, `fall_backward` `20/30`, `fall_sideways` `19/30`, `fall_slow_collapse` `0/30`, `fall_soft_bed` `0/30`.
+- `v3_default`: `fall_forward` `30/30`, `fall_backward` `29/30`, `fall_sideways` `30/30`, `fall_slow_collapse` `23/30` (`0.7667`), `fall_soft_bed` `24/30` (`0.8000`).
+- `v4_full`: `fall_forward` `30/30`, `fall_backward` `30/30`, `fall_sideways` `30/30`, `fall_slow_collapse` `30/30` (`1.0000`), `fall_soft_bed` `29/30` (`0.9667`; 1 miss due to subject `amplitude_scale` yielding `< 0.45 m` altitude drop).
+
+### 2. Sensor Ablation on TEST v5
+
+| Configuration | TP / Total | Sensitivity [Wilson 95%] | FA / 200h | FA Rate (/h) [Poisson 95%] | FA Breakdown |
+|---|---:|---:|---:|---:|---|
+| `wrist_only` (v4 params) | `149 / 150` | `0.9933` `[0.9632, 0.9988]` | `78` | `0.3900` `[0.3083, 0.4867]` | `arm_wave: 70`, `deliberate_bed_lying: 6`, `lying_down: 2` |
+| `wrist_plus_barometer` | `120 / 150` | `0.8000` `[0.7289, 0.8562]` | `4` | `0.0200` `[0.0054, 0.0512]` | `elevator_down: 4` |
+| `wrist_plus_chest` | `149 / 150` | `0.9933` `[0.9632, 0.9988]` | `0` | `0.0000` `[0.0000, 0.0184]` | none |
+| `full_v4` (wrist+baro+chest) | `149 / 150` | `0.9933` `[0.9632, 0.9988]` | `0` | `0.0000` `[0.0000, 0.0184]` | none |
+
+> **Honest limitation:** In `sim_v5`, `deliberate_bed_lying` is modeled with a gentler transient (`~9.7 m/s^2 < 10.5 m/s^2` `soft_accel_thresh`) and smaller altitude drop (`~0.35 m`) than `fall_soft_bed`; real-world brisk plopping onto a bed could still overlap with `fall_soft_bed`.
+
+---
+
+## Evaluation v3 (30 Disjoint Subjects, 150 Falls, 48.0 Normal Hours, 9 Activity Classes — Now DEV)
 
 - **Locked TEST v3 manifest SHA-256**: `b682b40dc989c1536d85a345a3ff9d39140e40155a86b77ec69fcccc6103432d` (`docs/results_v3.json`)
 - **DEV-tuned frozen `FallV3Params`**: `soft_accel_thresh = 11.0 m/s^2`, `posture_angle_deg = 45.0 deg`, `confirm_duration_s = 2.0 s`
