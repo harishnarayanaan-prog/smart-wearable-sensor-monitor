@@ -3,7 +3,41 @@
 > **Label**: `simulated; synthetic data; not validated on real wearers` (**NOT A MEDICAL DEVICE**).
 > The author wrote both the simulator and the detectors; these results characterise the internal software pipeline only.
 
-## Evaluation v5 (Barometer + Chest IMU Fusion, 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
+## Evaluation v6 (Corrected Detection Delay & Chest-Relevant Confounders, 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
+
+- **Supersedes TEST v5**: In v5, detection delay was reported as `0.0 s` because `eval_v5.py` measured candidate-onset timestamp instead of confirmation-completion timestamp, and the chest IMU had no chest-tilting confounders (`couch_lying`, `tying_shoes`, etc.). TEST v5 is now designated **DEV**.
+- **Detection delay definition**: `alarm_time_s - fall_onset_time_s`, where `alarm_time_s` is the confirmation-window completion timestamp (`onset + 0.24 s + confirm_duration_s` for `v4`, `confirm_s` for `v3`, `trigger + 2.2 s` for `v1`/`v2`).
+- **Locked TEST v6 manifest SHA-256**: `e625198ff3e9c7df274fa81f6e953ea926d2c5b29f0de5b58855388e33ec38bb` (`docs/results_v6.json`, evaluated once).
+- **DEV-tuned `FallV4Params`** (chosen on DEV subjects `100..119` under `<= 0.1/hr` FA budget): `alt_drop_thresh_m = 0.70 m`, `posture_angle_deg = 60.0 deg`, `soft_accel_thresh = 12.0 m/s^2`, `confirm_duration_s = 2.0 s`, `post_inactivity_std = 0.55 m/s^2`.
+- **New chest-relevant confounders in TEST v6 (`sim_v6.py`, illustrative assumptions)**: `tying_shoes`, `picking_object`, `abrupt_sitting`, `couch_lying`, `pushups_floor`, `car_vibration` (in addition to v5 confounders).
+
+### 1. Detector Comparison on TEST v6 (`150` falls, `200.0` normal hours)
+
+| Detector | TP / Total | Overall Sensitivity [Wilson 95%] | FA / 200h | FA Rate (/h) [Poisson 95%] | Delay (med / p90 / max s) |
+|---|---:|---:|---:|---:|---:|
+| `v1_default` | `60 / 150` | `0.4000` `[0.3250, 0.4800]` | `0` | `0.0000` `[0.0000, 0.0184]` | `2.20 / 2.20 / 2.20` |
+| `v2_tuned` | `85 / 150` | `0.5667` `[0.4867, 0.6433]` | `52` (`arm_wave: 52`) | `0.2600` `[0.1942, 0.3410]` | `2.20 / 2.20 / 2.20` |
+| `v3_default` | `125 / 150` | `0.8333` `[0.7655, 0.8845]` | `122` (`arm_wave: 52`, `couch_lying: 42`, `pushups_floor: 26`, `tying_shoes: 2`) | `0.6100` `[0.5066, 0.7283]` | `2.90 / 2.90 / 2.90` |
+| `v3_budgeted` | `111 / 150` | `0.7400` `[0.6644, 0.8036]` | `71` (`arm_wave: 52`, `pushups_floor: 19`) | `0.3550` `[0.2773, 0.4478]` | `3.90 / 3.90 / 3.90` |
+| `v4_full` (wrist+baro+chest) | `121 / 150` | `0.8067` `[0.7361, 0.8619]` | `0` | `0.0000` `[0.0000, 0.0184]` | `2.24 / 2.24 / 2.24` |
+
+Per-fall-type sensitivity on TEST v6 (`30` runs per type):
+- `v4_full`: `fall_forward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_backward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_sideways` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_slow_collapse` `21/30` (`0.7000` `[0.5212, 0.8334]`), `fall_soft_bed` `10/30` (`0.3333` `[0.1923, 0.5122]`).
+
+### 2. Sensor Ablation on TEST v6
+
+| Configuration | TP / Total | Sensitivity [Wilson 95%] | FA / 200h | FA Rate (/h) [Poisson 95%] | FA Breakdown | Delay (med / p90 / max s) |
+|---|---:|---:|---:|---:|---|---:|
+| `v4_wrist_only` | `138 / 150` | `0.9200` `[0.8654, 0.9536]` | `121` | `0.6050` `[0.5020, 0.7229]` | `arm_wave: 52`, `couch_lying: 39`, `pushups_floor: 26`, `tying_shoes: 4` | `2.30 / 2.40 / 2.40` |
+| `v4_wrist_plus_barometer` | `81 / 150` | `0.5400` `[0.4602, 0.6178]` | `0` | `0.0000` `[0.0000, 0.0184]` | none | `2.24 / 2.24 / 2.24` |
+| `v4_wrist_plus_chest` | `138 / 150` | `0.9200` `[0.8654, 0.9536]` | `52` | `0.2600` `[0.1942, 0.3410]` | `couch_lying: 52` | `2.24 / 2.24 / 2.24` |
+| `v4_full` (wrist+baro+chest) | `121 / 150` | `0.8067` `[0.7361, 0.8619]` | `0` | `0.0000` `[0.0000, 0.0184]` | none | `2.24 / 2.24 / 2.24` |
+
+> **Honest finding on chest-sensor confounders:** Adding `couch_lying` causes `v4_wrist_plus_chest` to emit `52` false alarms (`0.2600/h`, exceeding the `0.1/h` budget). Raising `alt_drop_thresh_m` to `0.70 m` on DEV eliminates `couch_lying` false alarms (`0.0000/h`), at the cost of lowering `fall_soft_bed` sensitivity to `10/30` (`0.3333`) and overall `v4_full` sensitivity to `0.8067`.
+
+---
+
+## Evaluation v5 (Superseded by v6; Now DEV — Barometer + Chest IMU Fusion, 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
 
 - **Locked TEST v5 manifest SHA-256**: `02b34b5bd1087e15538cea8926da8d39e46112b78cabdaf7ccdbcf9752bd180f` (recorded before evaluation; evaluated once).
 - **DEV-tuned `FallV4Params`** (chosen on DEV subjects `100..119` under `<= 0.1/hr` FA budget): `alt_drop_thresh_m = 0.45 m`, `posture_angle_deg = 55.0 deg`, `soft_accel_thresh = 10.5 m/s^2`, `confirm_duration_s = 2.0 s`, `post_inactivity_std = 0.55 m/s^2`.

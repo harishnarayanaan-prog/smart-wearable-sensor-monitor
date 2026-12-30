@@ -1,0 +1,668 @@
+{
+  "label": "simulated; synthetic data; not validated on real wearers",
+  "manifest_sha256": "e625198ff3e9c7df274fa81f6e953ea926d2c5b29f0de5b58855388e33ec38bb",
+  "test_subjects_count": 35,
+  "total_test_falls": 150,
+  "total_test_normal_hours": 200.0,
+  "dev_hours": 12.0,
+  "chosen_v4_params": {
+    "impact_accel_thresh": 22.0,
+    "impact_gyro_thresh": 115.0,
+    "soft_accel_thresh": 12.0,
+    "posture_angle_deg": 60.0,
+    "confirm_duration_s": 2.0,
+    "alt_drop_thresh_m": 0.7,
+    "post_inactivity_std": 0.55,
+    "cooldown_s": 4.0
+  },
+  "dev_sweep": [
+    {
+      "params": {
+        "impact_accel_thresh": 22.0,
+        "impact_gyro_thresh": 115.0,
+        "soft_accel_thresh": 9.5,
+        "posture_angle_deg": 50.0,
+        "confirm_duration_s": 2.0,
+        "alt_drop_thresh_m": 0.35,
+        "post_inactivity_std": 0.55,
+        "cooldown_s": 4.0
+      },
+      "sensitivity": 1.0,
+      "fa_per_hour": 3.3333333333333335,
+      "fa_by_confounder": {
+        "tying_shoes": 10,
+        "picking_object": 5,
+        "couch_lying": 15,
+        "deliberate_bed_lying": 10
+      }
+    },
+    {
+      "params": {
+        "impact_accel_thresh": 22.0,
+        "impact_gyro_thresh": 115.0,
+        "soft_accel_thresh": 10.5,
+        "posture_angle_deg": 55.0,
+        "confirm_duration_s": 2.0,
+        "alt_drop_thresh_m": 0.45,
+        "post_inactivity_std": 0.55,
+        "cooldown_s": 4.0
+      },
+      "sensitivity": 1.0,
+      "fa_per_hour": 0.9166666666666666,
+      "fa_by_confounder": {
+        "couch_lying": 11
+      }
+    },
+    {
+      "params": {
+        "impact_accel_thresh": 22.0,
+        "impact_gyro_thresh": 115.0,
+        "soft_accel_thresh": 11.0,
+        "posture_angle_deg": 55.0,
+        "confirm_duration_s": 2.0,
+        "alt_drop_thresh_m": 0.55,
+        "post_inactivity_std": 0.55,
+        "cooldown_s": 4.0
+      },
+      "sensitivity": 0.96,
+      "fa_per_hour": 0.75,
+      "fa_by_confounder": {
+        "couch_lying": 9
+      }
+    },
+    {
+      "params": {
+        "impact_accel_thresh": 22.0,
+        "impact_gyro_thresh": 115.0,
+        "soft_accel_thresh": 11.5,
+        "posture_angle_deg": 60.0,
+        "confirm_duration_s": 2.0,
+        "alt_drop_thresh_m": 0.6,
+        "post_inactivity_std": 0.55,
+        "cooldown_s": 4.0
+      },
+      "sensitivity": 0.9,
+      "fa_per_hour": 0.6666666666666666,
+      "fa_by_confounder": {
+        "couch_lying": 8
+      }
+    },
+    {
+      "params": {
+        "impact_accel_thresh": 22.0,
+        "impact_gyro_thresh": 115.0,
+        "soft_accel_thresh": 12.0,
+        "posture_angle_deg": 60.0,
+        "confirm_duration_s": 2.0,
+        "alt_drop_thresh_m": 0.7,
+        "post_inactivity_std": 0.55,
+        "cooldown_s": 4.0
+      },
+      "sensitivity": 0.86,
+      "fa_per_hour": 0.0,
+      "fa_by_confounder": {}
+    },
+    {
+      "params": {
+        "impact_accel_thresh": 22.0,
+        "impact_gyro_thresh": 115.0,
+        "soft_accel_thresh": 12.0,
+        "posture_angle_deg": 60.0,
+        "confirm_duration_s": 2.0,
+        "alt_drop_thresh_m": 0.75,
+        "post_inactivity_std": 0.4,
+        "cooldown_s": 4.0
+      },
+      "sensitivity": 0.78,
+      "fa_per_hour": 0.0,
+      "fa_by_confounder": {}
+    }
+  ],
+  "test_v6_detectors": {
+    "v1_default": {
+      "tp": 60,
+      "total_falls": 150,
+      "overall_sensitivity": 0.4,
+      "overall_sensitivity_wilson_95": [
+        0.3250432073625253,
+        0.4799508415110901
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 21,
+          "total": 30,
+          "sensitivity": 0.7,
+          "wilson_95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "fall_backward": {
+          "tp": 18,
+          "total": 30,
+          "sensitivity": 0.6,
+          "wilson_95": [
+            0.42320360253322475,
+            0.7540937188319815
+          ]
+        },
+        "fall_sideways": {
+          "tp": 21,
+          "total": 30,
+          "sensitivity": 0.7,
+          "wilson_95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 0,
+          "total": 30,
+          "sensitivity": 0.0,
+          "wilson_95": [
+            0.0,
+            0.11351339317396876
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 0,
+          "total": 30,
+          "sensitivity": 0.0,
+          "wilson_95": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "false_alarms": 0,
+      "false_alarms_by_confounder": {},
+      "false_alarms_per_hour": 0.0,
+      "false_alarms_per_hour_poisson_95": [
+        0.0,
+        0.018444397270569676
+      ],
+      "delay_median_s": 2.2,
+      "delay_p90_s": 2.2,
+      "delay_max_s": 2.2
+    },
+    "v2_tuned": {
+      "tp": 85,
+      "total_falls": 150,
+      "overall_sensitivity": 0.5666666666666667,
+      "overall_sensitivity_wilson_95": [
+        0.48667987062755025,
+        0.6433240967900394
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 26,
+          "total": 30,
+          "sensitivity": 0.8666666666666667,
+          "wilson_95": [
+            0.703186733179637,
+            0.9469034451594526
+          ]
+        },
+        "fall_sideways": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 0,
+          "total": 30,
+          "sensitivity": 0.0,
+          "wilson_95": [
+            0.0,
+            0.11351339317396876
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 0,
+          "total": 30,
+          "sensitivity": 0.0,
+          "wilson_95": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "false_alarms": 52,
+      "false_alarms_by_confounder": {
+        "arm_wave": 52
+      },
+      "false_alarms_per_hour": 0.26,
+      "false_alarms_per_hour_poisson_95": [
+        0.19418043600230614,
+        0.34095540870436447
+      ],
+      "delay_median_s": 2.2,
+      "delay_p90_s": 2.2,
+      "delay_max_s": 2.2
+    },
+    "v3_default": {
+      "tp": 125,
+      "total_falls": 150,
+      "overall_sensitivity": 0.8333333333333334,
+      "overall_sensitivity_wilson_95": [
+        0.7655341358309921,
+        0.884485701256957
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_sideways": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 19,
+          "total": 30,
+          "sensitivity": 0.6333333333333333,
+          "wilson_95": [
+            0.4551356365479487,
+            0.7812607919389929
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 18,
+          "total": 30,
+          "sensitivity": 0.6,
+          "wilson_95": [
+            0.42320360253322475,
+            0.7540937188319815
+          ]
+        }
+      },
+      "false_alarms": 122,
+      "false_alarms_by_confounder": {
+        "arm_wave": 52,
+        "couch_lying": 42,
+        "pushups_floor": 26,
+        "tying_shoes": 2
+      },
+      "false_alarms_per_hour": 0.61,
+      "false_alarms_per_hour_poisson_95": [
+        0.5065681318074294,
+        0.7283408492583352
+      ],
+      "delay_median_s": 2.9,
+      "delay_p90_s": 2.9,
+      "delay_max_s": 2.9
+    },
+    "v3_budgeted": {
+      "tp": 111,
+      "total_falls": 150,
+      "overall_sensitivity": 0.74,
+      "overall_sensitivity_wilson_95": [
+        0.6644356718314847,
+        0.8035786108718385
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_sideways": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 12,
+          "total": 30,
+          "sensitivity": 0.4,
+          "wilson_95": [
+            0.24590628116801852,
+            0.5767963974667752
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 11,
+          "total": 30,
+          "sensitivity": 0.36666666666666664,
+          "wilson_95": [
+            0.21873920806100708,
+            0.5448643634520511
+          ]
+        }
+      },
+      "false_alarms": 71,
+      "false_alarms_by_confounder": {
+        "arm_wave": 52,
+        "pushups_floor": 19
+      },
+      "false_alarms_per_hour": 0.355,
+      "false_alarms_per_hour_poisson_95": [
+        0.27725794527249514,
+        0.4477841955355031
+      ],
+      "delay_median_s": 3.9,
+      "delay_p90_s": 3.9,
+      "delay_max_s": 3.9
+    },
+    "v4_wrist_only": {
+      "tp": 138,
+      "total_falls": 150,
+      "overall_sensitivity": 0.92,
+      "overall_sensitivity_wilson_95": [
+        0.8653786362494686,
+        0.953646358481347
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_sideways": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 25,
+          "total": 30,
+          "sensitivity": 0.8333333333333334,
+          "wilson_95": [
+            0.6643564949358397,
+            0.9266345762815146
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 25,
+          "total": 30,
+          "sensitivity": 0.8333333333333334,
+          "wilson_95": [
+            0.6643564949358397,
+            0.9266345762815146
+          ]
+        }
+      },
+      "false_alarms": 121,
+      "false_alarms_by_confounder": {
+        "arm_wave": 52,
+        "couch_lying": 39,
+        "pushups_floor": 26,
+        "tying_shoes": 4
+      },
+      "false_alarms_per_hour": 0.605,
+      "false_alarms_per_hour_poisson_95": [
+        0.5020129578137069,
+        0.7228977992571708
+      ],
+      "delay_median_s": 2.3,
+      "delay_p90_s": 2.4,
+      "delay_max_s": 2.4
+    },
+    "v4_wrist_plus_barometer": {
+      "tp": 81,
+      "total_falls": 150,
+      "overall_sensitivity": 0.54,
+      "overall_sensitivity_wilson_95": [
+        0.4602382146466695,
+        0.6177641658038844
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 20,
+          "total": 30,
+          "sensitivity": 0.6666666666666666,
+          "wilson_95": [
+            0.4878005164454384,
+            0.8076950191632386
+          ]
+        },
+        "fall_backward": {
+          "tp": 21,
+          "total": 30,
+          "sensitivity": 0.7,
+          "wilson_95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "fall_sideways": {
+          "tp": 19,
+          "total": 30,
+          "sensitivity": 0.6333333333333333,
+          "wilson_95": [
+            0.4551356365479487,
+            0.7812607919389929
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 13,
+          "total": 30,
+          "sensitivity": 0.43333333333333335,
+          "wilson_95": [
+            0.2737748557646652,
+            0.6080269299918639
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 8,
+          "total": 30,
+          "sensitivity": 0.26666666666666666,
+          "wilson_95": [
+            0.14182663319596317,
+            0.4444796169518888
+          ]
+        }
+      },
+      "false_alarms": 0,
+      "false_alarms_by_confounder": {},
+      "false_alarms_per_hour": 0.0,
+      "false_alarms_per_hour_poisson_95": [
+        0.0,
+        0.018444397270569676
+      ],
+      "delay_median_s": 2.24,
+      "delay_p90_s": 2.24,
+      "delay_max_s": 2.24
+    },
+    "v4_wrist_plus_chest": {
+      "tp": 138,
+      "total_falls": 150,
+      "overall_sensitivity": 0.92,
+      "overall_sensitivity_wilson_95": [
+        0.8653786362494686,
+        0.953646358481347
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_sideways": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 24,
+          "total": 30,
+          "sensitivity": 0.8,
+          "wilson_95": [
+            0.6269430358685175,
+            0.9049489282271013
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 24,
+          "total": 30,
+          "sensitivity": 0.8,
+          "wilson_95": [
+            0.6269430358685175,
+            0.9049489282271013
+          ]
+        }
+      },
+      "false_alarms": 52,
+      "false_alarms_by_confounder": {
+        "couch_lying": 52
+      },
+      "false_alarms_per_hour": 0.26,
+      "false_alarms_per_hour_poisson_95": [
+        0.19418043600230614,
+        0.34095540870436447
+      ],
+      "delay_median_s": 2.24,
+      "delay_p90_s": 2.24,
+      "delay_max_s": 2.24
+    },
+    "v4_wrist_plus_barometer_plus_chest": {
+      "tp": 121,
+      "total_falls": 150,
+      "overall_sensitivity": 0.8066666666666666,
+      "overall_sensitivity_wilson_95": [
+        0.7361371418228314,
+        0.8618811082980816
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_sideways": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 21,
+          "total": 30,
+          "sensitivity": 0.7,
+          "wilson_95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 10,
+          "total": 30,
+          "sensitivity": 0.3333333333333333,
+          "wilson_95": [
+            0.19230498083676134,
+            0.5121994835545616
+          ]
+        }
+      },
+      "false_alarms": 0,
+      "false_alarms_by_confounder": {},
+      "false_alarms_per_hour": 0.0,
+      "false_alarms_per_hour_poisson_95": [
+        0.0,
+        0.018444397270569676
+      ],
+      "delay_median_s": 2.24,
+      "delay_p90_s": 2.24,
+      "delay_max_s": 2.24
+    }
+  }
+}
