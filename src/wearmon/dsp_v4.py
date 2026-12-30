@@ -140,7 +140,7 @@ def detect_falls_v4(
             if not high_impact and drop_m < p.alt_drop_thresh_m:
                 continue
 
-        trig_s = idx / fs
+        trig_s = post_end / fs
         conf = 0.95 if high_impact else 0.85
         detections.append((trig_s, conf))
         last_det_idx = idx
