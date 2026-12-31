@@ -2,8 +2,36 @@
 
 > **Label**: `simulated; synthetic data; not validated on real wearers` (**NOT A MEDICAL DEVICE**).
 > The author wrote both the simulator and the detectors; these results characterise the internal software pipeline only.
+> **Key finding:** A false-alarm budget estimated on known confounders can fail when new confounders appear.
 
-## Evaluation v6 (Corrected Detection Delay & Chest-Relevant Confounders, 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
+## Evaluation v7 (Leave-One-Confounder-Out, Minimax Operating Point, and Locked TEST v7: 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
+
+- **DEV designation:** TEST v6 is now **DEV**.
+- **Locked TEST v7 manifest SHA-256**: `e613ca4b06c32f1f8348acfd08633af3ee519d5cf2b000a01cb4f1c378a76bcb` (`docs/results_v7.json`, evaluated once; subjects `800..834`).
+- **New v7 confounders (`sim_v7.py`, illustrative assumptions):** `floor_stretching` (0.80 m slow drop + horizontal hold), `hugging` (12.5 m/s^2 brief chest-to-chest impact, upright), `vigorous_hair_brushing` (3.5 Hz wrist oscillation at 13.5 m/s^2, upright).
+
+### 1. Leave-One-Confounder-Out (LOCO) on DEV (`FallV4Params`, `<= 0.1/h` budget)
+
+- All 22 confounders other than `couch_lying`: `0` FA (`0.0000/h`, exact Poisson 95% CI `[0.0000, 11.0663]` over `0.3333 h` each) at `1.0000` DEV sensitivity.
+- **Worst-case withheld confounder (`couch_lying`):** `7` FA over `0.3333 h` = **`21.0000/h`** (exact Poisson 95% CI `[8.4431, 43.2680]`), sensitivity `1.0000`.
+- **Minimax operating point (`v4_minimax`, selected before TEST v7):** `alt_drop_thresh_m = 0.70 m`, `posture_angle_deg = 60.0 deg`, `soft_accel_thresh = 12.0 m/s^2`, `confirm_duration_s = 2.0 s`, `post_inactivity_std = 0.55 m/s^2` (worst-case DEV confounder FA = `0.0000/h`; sensitivity cost on DEV = `1.0000 -> 0.8067` on v6).
+
+### 2. Locked TEST v7 Comparison (`150` falls, `200.0` normal hours across 26 confounders)
+
+| Detector | TP / Total | Overall Sensitivity [Wilson 95%] | FA / 200h | FA Rate (/h) [Poisson 95%] | FA Breakdown by Confounder |
+|---|---:|---:|---:|---:|---|
+| `v3_budgeted` (wrist-only) | `131 / 150` | `0.8733` `[0.8106, 0.9174]` | `87` | `0.4350` `[0.3484, 0.5366]` | `arm_wave: 46` (`5.92/h`), `vigorous_hair_brushing: 35` (`4.57/h`), `pushups_floor: 6` (`0.78/h`) |
+| `v4_budgeted_v5` (old v5 budget) | `150 / 150` | `1.0000` `[0.9750, 1.0000]` | `34` | `0.1700` `[0.1177, 0.2376]` | `couch_lying: 34` (`4.44/h`) |
+| `v4_minimax` (minimax rule) | `129 / 150` | `0.8600` `[0.7954, 0.9066]` | `1` | `0.0050` `[0.0001, 0.0279]` | `couch_lying: 1` (`0.13/h`); `0` on all 3 new v7 confounders |
+
+Per-fall-type sensitivity on TEST v7 (`30` runs per type, Wilson 95% CI):
+- `v3_budgeted`: `fall_forward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_backward` `29/30` (`0.9667` `[0.8333, 0.9941]`), `fall_sideways` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_slow_collapse` `21/30` (`0.7000` `[0.5212, 0.8334]`), `fall_soft_bed` `21/30` (`0.7000` `[0.5212, 0.8334]`).
+- `v4_budgeted_v5`: `30/30` (`1.0000` `[0.8865, 1.0000]`) on all 5 fall types.
+- `v4_minimax`: `fall_forward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_backward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_sideways` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_slow_collapse` `25/30` (`0.8333` `[0.6644, 0.9266]`), `fall_soft_bed` `14/30` (`0.4667` `[0.3023, 0.6386]`).
+
+---
+
+## Evaluation v6 (Now DEV — Corrected Detection Delay & Chest-Relevant Confounders, 35 Disjoint Subjects, 150 Falls, 200.0 Normal Hours)
 
 - **Supersedes TEST v5**: In v5, detection delay was reported as `0.0 s` because `eval_v5.py` measured candidate-onset timestamp instead of confirmation-completion timestamp, and the chest IMU had no chest-tilting confounders (`couch_lying`, `tying_shoes`, etc.). TEST v5 is now designated **DEV**.
 - **Detection delay definition**: `alarm_time_s - fall_onset_time_s`, where `alarm_time_s` is the confirmation-window completion timestamp (`onset + 0.24 s + confirm_duration_s` for `v4`, `confirm_s` for `v3`, `trigger + 2.2 s` for `v1`/`v2`).
@@ -22,7 +50,16 @@
 | `v4_full` (wrist+baro+chest) | `121 / 150` | `0.8067` `[0.7361, 0.8619]` | `0` | `0.0000` `[0.0000, 0.0184]` | `2.24 / 2.24 / 2.24` |
 
 Per-fall-type sensitivity on TEST v6 (`30` runs per type):
-- `v4_full`: `fall_forward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_backward` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_sideways` `30/30` (`1.0000` `[0.8865, 1.0000]`), `fall_slow_collapse` `21/30` (`0.7000` `[0.5212, 0.8334]`), `fall_soft_bed` `10/30` (`0.3333` `[0.1923, 0.5122]`).
+| Detector | `fall_forward` | `fall_backward` | `fall_sideways` | `fall_slow_collapse` | `fall_soft_bed` |
+|---|---:|---:|---:|---:|---:|
+| `v1_default` | `21/30 (0.7000)` | `18/30 (0.6000)` | `21/30 (0.7000)` | `0/30 (0.0000)` | `0/30 (0.0000)` |
+| `v2_tuned` | `30/30 (1.0000)` | `26/30 (0.8667)` | `29/30 (0.9667)` | `0/30 (0.0000)` | `0/30 (0.0000)` |
+| `v3_default` | `30/30 (1.0000)` | `29/30 (0.9667)` | `29/30 (0.9667)` | `19/30 (0.6333)` | `18/30 (0.6000)` |
+| `v3_budgeted` | `30/30 (1.0000)` | `29/30 (0.9667)` | `29/30 (0.9667)` | `12/30 (0.4000)` | `11/30 (0.3667)` |
+| `v4_wrist_only` | `30/30 (1.0000)` | `29/30 (0.9667)` | `29/30 (0.9667)` | `25/30 (0.8333)` | `25/30 (0.8333)` |
+| `v4_wrist_plus_barometer` | `20/30 (0.6667)` | `21/30 (0.7000)` | `19/30 (0.6333)` | `13/30 (0.4333)` | `8/30 (0.2667)` |
+| `v4_wrist_plus_chest` | `30/30 (1.0000)` | `30/30 (1.0000)` | `30/30 (1.0000)` | `24/30 (0.8000)` | `24/30 (0.8000)` |
+| `v4_full` (wrist+baro+chest) | `30/30 (1.0000)` | `30/30 (1.0000)` | `30/30 (1.0000)` | `21/30 (0.7000)` | `10/30 (0.3333)` |
 
 ### 2. Sensor Ablation on TEST v6
 

@@ -1,0 +1,1203 @@
+{
+  "label": "simulated; synthetic data; not validated on real wearers",
+  "manifest_sha256": "e613ca4b06c32f1f8348acfd08633af3ee519d5cf2b000a01cb4f1c378a76bcb",
+  "test_subjects_count": 35,
+  "total_test_falls": 150,
+  "total_test_normal_hours": 200.0,
+  "loco": {
+    "loco_table": [
+      {
+        "confounder": "sitting",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "standing",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "lying",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "walking",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "running",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "sleeping",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "stairs",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "cycling",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "jumping",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "sit_to_stand",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "lying_down",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "sleep_transition",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "arm_wave",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "device_drop",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "deliberate_bed_lying",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "sitting_down",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "elevator_down",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "tying_shoes",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "picking_object",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "abrupt_sitting",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "couch_lying",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 7,
+        "fa_per_hour": 21.0,
+        "poisson_95": [
+          8.443089154559598,
+          43.26802608510713
+        ],
+        "sensitivity": 1.0
+      },
+      {
+        "confounder": "pushups_floor",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      },
+      {
+        "confounder": "car_vibration",
+        "withheld_hours": 0.3333,
+        "withheld_fa": 0,
+        "fa_per_hour": 0.0,
+        "poisson_95": [
+          0.0,
+          11.066638362341807
+        ],
+        "sensitivity": 0.86
+      }
+    ],
+    "worst_loco": {
+      "confounder": "couch_lying",
+      "withheld_hours": 0.3333,
+      "withheld_fa": 7,
+      "fa_per_hour": 21.0,
+      "poisson_95": [
+        8.443089154559598,
+        43.26802608510713
+      ],
+      "sensitivity": 1.0
+    },
+    "minimax_params": {
+      "impact_accel_thresh": 22.0,
+      "impact_gyro_thresh": 115.0,
+      "soft_accel_thresh": 12.0,
+      "posture_angle_deg": 60.0,
+      "confirm_duration_s": 2.0,
+      "alt_drop_thresh_m": 0.7,
+      "post_inactivity_std": 0.55,
+      "cooldown_s": 4.0
+    },
+    "minimax_dev_sensitivity": 0.86,
+    "minimax_worst_dev_confounder_fa_per_hour": 0.0
+  },
+  "test_v7_detectors": {
+    "v3_budgeted": {
+      "tp": 131,
+      "total_falls": 150,
+      "overall_sensitivity": 0.8733333333333333,
+      "overall_sensitivity_wilson_95": [
+        0.8106335124178631,
+        0.9173887051206396
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 29,
+          "total": 30,
+          "sensitivity": 0.9666666666666667,
+          "wilson_95": [
+            0.8332960900859082,
+            0.9940914096183874
+          ]
+        },
+        "fall_sideways": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 21,
+          "total": 30,
+          "sensitivity": 0.7,
+          "wilson_95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 21,
+          "total": 30,
+          "sensitivity": 0.7,
+          "wilson_95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        }
+      },
+      "false_alarms": 87,
+      "false_alarms_by_confounder": {
+        "arm_wave": 46,
+        "vigorous_hair_brushing": 35,
+        "pushups_floor": 6
+      },
+      "false_alarms_per_hour": 0.435,
+      "false_alarms_per_hour_poisson_95": [
+        0.3484171676790985,
+        0.5365708929126192
+      ],
+      "delay_median_s": 3.5,
+      "delay_p90_s": 3.5,
+      "delay_max_s": 3.5,
+      "fa_rates_by_confounder": {
+        "abrupt_sitting": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "arm_wave": {
+          "fa": 46,
+          "hours": 7.67,
+          "fa_per_hour": 5.9999999999999964,
+          "poisson_95": [
+            4.392754096822416,
+            8.003159179641647
+          ]
+        },
+        "car_vibration": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "couch_lying": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "cycling": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "deliberate_bed_lying": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "device_drop": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "elevator_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "floor_stretching": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "hugging": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "jumping": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "lying": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "lying_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "picking_object": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "pushups_floor": {
+          "fa": 6,
+          "hours": 7.67,
+          "fa_per_hour": 0.7826086956521734,
+          "poisson_95": [
+            0.2872035982814151,
+            1.7034096551111317
+          ]
+        },
+        "running": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sit_to_stand": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sitting": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "sitting_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sleep_transition": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sleeping": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "stairs": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "standing": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "tying_shoes": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "vigorous_hair_brushing": {
+          "fa": 35,
+          "hours": 7.67,
+          "fa_per_hour": 4.565217391304345,
+          "poisson_95": [
+            3.1798411829373583,
+            6.349112265532571
+          ]
+        },
+        "walking": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        }
+      }
+    },
+    "v4_budgeted_v5": {
+      "tp": 150,
+      "total_falls": 150,
+      "overall_sensitivity": 1.0,
+      "overall_sensitivity_wilson_95": [
+        0.9750297556319235,
+        1.0
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_sideways": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        }
+      },
+      "false_alarms": 34,
+      "false_alarms_by_confounder": {
+        "couch_lying": 34
+      },
+      "false_alarms_per_hour": 0.17,
+      "false_alarms_per_hour_poisson_95": [
+        0.11772994192286135,
+        0.23755796047601543
+      ],
+      "delay_median_s": 2.24,
+      "delay_p90_s": 2.24,
+      "delay_max_s": 2.24,
+      "fa_rates_by_confounder": {
+        "abrupt_sitting": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "arm_wave": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "car_vibration": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "couch_lying": {
+          "fa": 34,
+          "hours": 7.67,
+          "fa_per_hour": 4.43478260869565,
+          "poisson_95": [
+            3.071215876248555,
+            6.197164186330833
+          ]
+        },
+        "cycling": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "deliberate_bed_lying": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "device_drop": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "elevator_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "floor_stretching": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "hugging": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "jumping": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "lying": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "lying_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "picking_object": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "pushups_floor": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "running": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sit_to_stand": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sitting": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "sitting_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sleep_transition": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sleeping": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "stairs": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "standing": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "tying_shoes": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "vigorous_hair_brushing": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "walking": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        }
+      }
+    },
+    "v4_minimax": {
+      "tp": 129,
+      "total_falls": 150,
+      "overall_sensitivity": 0.86,
+      "overall_sensitivity_wilson_95": [
+        0.7954479122405028,
+        0.9065735118144821
+      ],
+      "per_fall_type": {
+        "fall_forward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_backward": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_sideways": {
+          "tp": 30,
+          "total": 30,
+          "sensitivity": 1.0,
+          "wilson_95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "fall_slow_collapse": {
+          "tp": 25,
+          "total": 30,
+          "sensitivity": 0.8333333333333334,
+          "wilson_95": [
+            0.6643564949358397,
+            0.9266345762815146
+          ]
+        },
+        "fall_soft_bed": {
+          "tp": 14,
+          "total": 30,
+          "sensitivity": 0.4666666666666667,
+          "wilson_95": [
+            0.30232388907699753,
+            0.638577003801267
+          ]
+        }
+      },
+      "false_alarms": 1,
+      "false_alarms_by_confounder": {
+        "couch_lying": 1
+      },
+      "false_alarms_per_hour": 0.005,
+      "false_alarms_per_hour_poisson_95": [
+        0.00012658903992144937,
+        0.027858216954694492
+      ],
+      "delay_median_s": 2.24,
+      "delay_p90_s": 2.24,
+      "delay_max_s": 2.24,
+      "fa_rates_by_confounder": {
+        "abrupt_sitting": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "arm_wave": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "car_vibration": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "couch_lying": {
+          "fa": 1,
+          "hours": 7.67,
+          "fa_per_hour": 0.13043478260869557,
+          "poisson_95": [
+            0.003302322780559547,
+            0.7267360944702906
+          ]
+        },
+        "cycling": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "deliberate_bed_lying": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "device_drop": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "elevator_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "floor_stretching": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "hugging": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "jumping": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "lying": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "lying_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "picking_object": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "pushups_floor": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "running": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sit_to_stand": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sitting": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "sitting_down": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sleep_transition": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "sleeping": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "stairs": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "standing": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        },
+        "tying_shoes": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "vigorous_hair_brushing": {
+          "fa": 0,
+          "hours": 7.67,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.4811581896670348
+          ]
+        },
+        "walking": {
+          "fa": 0,
+          "hours": 7.83,
+          "fa_per_hour": 0.0,
+          "poisson_95": [
+            0.0,
+            0.47092078137624677
+          ]
+        }
+      }
+    }
+  }
+}
